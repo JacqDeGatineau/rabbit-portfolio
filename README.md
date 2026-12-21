@@ -13,5 +13,3 @@ For the project the task was to create a web application with 5 typical cyber se
 - Seucrity Loggin and Monitoring Failure. 
 
 Therefor this web application is **unsafe**. Above the unsafe implementation there is a way to corect the flaw in comment.
-
-In directory */screenshots* there is a sreencaptures of the effect of the flaw and the screencaptures of the effect of the fix.
