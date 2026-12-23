@@ -9,6 +9,8 @@
                 {{ post.published_date }}
             </time>
         </article>
+    {% empty %}
+        <p>Nothing published yet</p>
     {% endfor %}
 {% endblock %}
 
