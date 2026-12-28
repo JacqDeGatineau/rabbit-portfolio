@@ -130,6 +130,12 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'static'
 
+# Where uploaded files go on disk
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# URL to access them
+MEDIA_URL = '/media/'
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
