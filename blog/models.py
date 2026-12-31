@@ -9,9 +9,17 @@ class Post(models.Model):
     title = models.CharField(max_length=200)
     order = models.IntegerField(default=1)
     text = models.TextField(blank=True, null=True)
-    image = models.ImageField(upload_to='posts/%Y/%m/', blank=True, null=True)
-    video = models.FileField(upload_to='posts/%Y/%m/',blank=True, null=True,
-validators=[FileExtensionValidator(allowed_extensions=['MOV','avi','mp4','webm','mkv'])])
+    image = models.ImageField(upload_to="posts/%Y/%m/", blank=True, null=True)
+    video = models.FileField(
+        upload_to="posts/%Y/%m/",
+        blank=True,
+        null=True,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=["MOV", "avi", "mp4", "webm", "mkv"]
+            )
+        ],
+    )
     created_date = models.DateTimeField(default=timezone.now)
     published_date = models.DateTimeField(blank=True, null=True)
 
