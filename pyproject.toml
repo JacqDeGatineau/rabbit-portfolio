@@ -14,3 +14,8 @@ dependencies = [
 dev = [
     "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+exclude = [
+    "migrations",
+]

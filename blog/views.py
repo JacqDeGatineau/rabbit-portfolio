@@ -1,12 +1,14 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from .models import Post
-from django.utils import timezone
-from .forms import PostForm
-from django.db import connection
+import logging
+
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db import connection
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
-import logging
+from .forms import PostForm
+from .models import Post
+
 logger = logging.getLogger('django.security')
 
 def post_list(request):
