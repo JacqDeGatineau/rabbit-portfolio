@@ -3,6 +3,16 @@
 {% block content %}
         <article class="post">
             <h2>{{ post.title }}</h2>
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% endif %}
+
+            {% if post.video %}
+            <video width="480" controls>
+                <source src="{{ post.video.url }}" alt="{{ post.title }}" type="video/mp4" />
+            </video>
+            {% endif %}
+
             <p>{{ post.text|linebreaksbr }}</p>
             
             <aside class="actions">

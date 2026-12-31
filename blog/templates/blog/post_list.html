@@ -2,15 +2,21 @@
 {% block content %}
     {% for post in posts %}
         <article>
-            <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
-            <p>{{ post.text|linebreaksbr }}</p>
             {% if post.image %}
-                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                <a href="{% url 'post_detail' pk=post.pk %}"><img src="{{ post.image.url }}" alt="{{ post.title }}"></a>
             {% endif %}
+            {% if post.video %}
+            <video width="480" controls>
+                <source src="{{ post.video.url }}" alt="{{ post.title }}" type="video/mp4" />
+            </video>
+            {% endif %}
+            <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+            <!-- <p>{{ post.text|linebreaksbr }}</p> -->
             <hr/>
+            <!--
             <time class="date">
                 {{ post.published_date }}
-            </time>
+            </time> -->
         </article>
     {% empty %}
         <p>Nothing published yet</p>
